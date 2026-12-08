@@ -1,0 +1,18 @@
+# Submission Guidelines
+
+    1.  Create your own individual `coding-challenge-log.md` file.
+    2.  Maintain the file under your assigned branch in the designated
+    repository directory.
+    3.  Record only the coding challenges you have personally completed.
+    4.  Update the log immediately after successfully completing each
+    challenge.
+    5.  Ensure that your latest progress is pushed to your branch in the
+    repository.
+    6.  Keep the log accessible and up to date, as the trainer may ask to
+    review it at any point during the training program.
+
+# Coding Challenge Log
+
+| No. | Challenge Name | Difficulty | Date Completed | Programming Language | Platform |
+| :----------: | :----------: | :----------: | :----------: | :----------: | :----------: |
+| 1 | Java Stdin and Stdout I | Easy | 12/7/2026 | Java | HackerRank |
