@@ -1,62 +1,275 @@
 package com.banking;
 
-import com.banking.model.Account;
-import com.banking.model.Customer;
-import java.util.Scanner;
+import com.banking.model.*;
+import com.banking.utility.*;
+import com.banking.operations.*;
+import java.util.*;
 
 public class BankOperations {
 	
-	Scanner sc = new Scanner(System.in);
-	Customer[] customers = new Customer[100];
-	int customerCount = 0;
+	InputUtility iu = new InputUtility();
+	BankingOperations bos = new BankingOperations();
 	
 	public void createCustomer() {
 		
 		System.out.print("Enter your name: ");
-		String name = sc.nextLine();
+		String name = iu.stringInput();
 		System.out.print("Enter your email: ");
-		String email = sc.nextLine();
+		String email = iu.stringInput();
 		System.out.print("Enter your number: ");
-		long number = sc.nextLong();
-		sc.nextLine();
+		long number = iu.longInput();
 		System.out.println();
 		
-		Customer customer = new Customer(name, email, number);
-		customers[customerCount] = customer; 
-		customerCount++;
+		Customer customer = new Customer(name, email, number); 
+		
 		System.out.println("\u001B[94mCustomer " + name + " created with ID " + customer.getId() + "\u001B[0m");
 		System.out.println();
+		
+		bos.sendToDatabase(customer);
 	}
 	
 	public void createAccount() {
 		
+		String accountType = "Current";
+		
 		System.out.print("Enter your customer ID: ");
-		int id = sc.nextInt();
-		sc.nextLine();
+		int id = iu.intInput();
 		System.out.print("Enter your account type (1 for Current, 2 for Savings): ");
-		int accountType = sc.nextInt();
-		sc.nextLine();
+		int type = iu.intInput();
+		if (type == 1) {
+			accountType = "Current";
+		} else if (type == 2){
+			accountType = "Savings";
+		} else {
+			System.out.println("Not valid. Account will be set to Current");
+		}
+		
 		System.out.println();
 		
 		Account account = new Account(id, accountType);
-		System.out.println("\u001B[94mAccount created for ID " + id + "\u001B[0m");
-		System.out.println();
 		
-		//account.accountInfo();
-		
+		account.accountInfo();
+		bos.sendToDatabase(account);
 	}
 	
 	public void viewCustomerDetails() {
 		
+		boolean found = false;
+		
 		System.out.print("Enter your customer ID: ");
-		int id = sc.nextInt();
-		sc.nextLine();
+		int id = iu.intInput();
 		System.out.println();
 		
-		for (int i = 0; i < customerCount; i++) {
-			if (customers[i].getId() == id) {
-				customers[i].customerInfo();
-			}
+		List<Customer> customers = bos.getAllCustomers();
+		
+		for (int i = 0; i < customers.size(); i++) {
+			if (id == customers.get(i).getId()) {
+				customers.get(i).customerInfo();
+				found = true;
+				break;
+			} 
 		}
+		
+		if (found == false) {
+			System.out.println("\u001B[94mThis ID doesn't match a customer\u001B[0m");
+			System.out.println();
+		}
+	}
+	
+	public void depositMoney() {
+		
+		boolean found = false;
+		
+		System.out.print("Enter your account number: ");
+		int accountNumber = iu.intInput();
+		System.out.print("Enter the amount you want to deposit: ");
+		double amount = iu.doubleInput();
+		System.out.println();
+				
+		List<Account> accounts = bos.getAllAccounts();
+		
+		if (amount > 0) {
+			for (int i = 0; i < accounts.size(); i++) {
+				
+				Account account = accounts.get(i);
+				
+				if (accountNumber == account.getAccountNumber()) {
+					
+					account.deposit(amount);
+					System.out.println("\u001B[94mDeposit complete. The account balance is now: " + account.getBalance() + "\u001B[0m");
+					System.out.println();
+					bos.updateAccountInDatabase(account);
+					found = true;
+				}
+			}
+		} else {
+			System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
+			System.out.println();
+			found = true;
+		}
+		
+		if (found == false) {
+			System.out.println("\u001B[31mAccount number doesn't exist. Use a valid account number.\u001B[0m");
+			System.out.println();
+		}
+	}
+	
+	public void withdrawMoney() {
+		
+		boolean found = false;
+		
+		System.out.print("Enter your account number: ");
+		int accountNumber = iu.intInput();
+		System.out.print("Enter the amount you want to withdraw: ");
+		double amount = iu.doubleInput();
+		System.out.println();
+		
+		
+		List<Account> accounts = bos.getAllAccounts();
+		
+		if (amount > 0) {
+			for (int i = 0; i < accounts.size(); i++) {
+				
+				Account account = accounts.get(i);
+				
+				if (accountNumber == account.getAccountNumber()) {
+					
+					double currentBalance = account.getBalance();
+					
+					if (currentBalance >= amount) {
+						
+						account.withdraw(amount);
+						System.out.println("\u001B[94mWithdrawl complete. The account balance is now: " + account.getBalance() + "\u001B[0m");
+						System.out.println();
+						bos.updateAccountInDatabase(account);
+						found = true;
+					} else {
+						System.out.println("\u001B[31mInsufficient balance, please withdraw a smaller amount.\u001B[0m");
+						System.out.println("\u001B[94mThe account balance is: " + account.getBalance() + "\u001B[0m");
+						System.out.println();
+						found = true;
+					}
+				}
+			}
+		} else {
+			System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
+			System.out.println();
+			found = true;
+		}
+		
+		if (found == false) {
+			System.out.println("\u001B[31mAccount number doesn't exist. Use a valid account number.\u001B[0m");
+			System.out.println();
+		}
+	}
+	
+	public void checkAccountBalance() {
+		
+		boolean found = false;
+		
+		System.out.print("Enter your account number: ");
+		int accountNumber = iu.intInput();
+		System.out.println();
+		
+		List<Account> accounts = bos.getAllAccounts();
+		
+		for (int i = 0; i < accounts.size(); i++) {
+			if (accountNumber == accounts.get(i).getAccountNumber()) {
+				
+				System.out.println("\u001B[94mThe account balance is: " + accounts.get(i).getBalance() + "\u001B[0m");
+				System.out.println();
+				found = true;
+				break;
+			} 
+		}
+		
+		if (found == false) {
+			System.out.println("\u001B[31mAccount number doesn't exist. Use a valid account number.\u001B[0m");
+			System.out.println();
+		}
+	}
+	
+	public void transferMoney() {
+			
+		boolean found1 = false;
+		boolean found2 = false;
+		
+		System.out.print("Enter the account number you want to transfer from: ");
+		int accountNumber1 = iu.intInput();
+		System.out.print("Enter the account number you want to transfer to: ");
+		int accountNumber2 = iu.intInput();
+		System.out.print("Enter the amount you want to transfer: ");
+		double amount = iu.doubleInput();
+		System.out.println();
+		
+		List<Account> accounts = bos.getAllAccounts();
+		Account account1 = null;
+		Account account2 = null;
+		
+		// Validation for withdrawal
+		if (amount > 0) {
+			for (int i = 0; i < accounts.size(); i++) {
+				
+				account1 = accounts.get(i);
+				
+				if (accountNumber1 == account1.getAccountNumber()) {
+					
+					double currentBalance = account1.getBalance();
+					
+					if (currentBalance >= amount) {
+						found2 = true;
+						break;
+					} else {
+						System.out.println("\u001B[31mInsufficient balance in the first account, please withdraw a smaller amount.\u001B[0m");
+						System.out.println("\u001B[94mThe first account balance is: " + account1.getBalance() + "\u001B[0m");
+						System.out.println();
+					}
+				}
+			}
+		} else {
+			System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
+			System.out.println();
+		}
+		
+		// Validation for deposit
+		if (amount > 0) {
+			for (int i = 0; i < accounts.size(); i++) {
+				
+				account2 = accounts.get(i);
+				
+				if (accountNumber2 == account2.getAccountNumber()) {
+					found1 = true;
+					break;
+				}
+			}
+		} else {
+			System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
+			System.out.println();
+		}
+		
+		if ((found1 && found2) == true){
+			account2.deposit(amount);
+			bos.updateAccountInDatabase(account2);
+			System.out.println("\u001B[94mThe deposit account balance is now: " + account2.getBalance() + "\u001B[0m");
+			
+			account1.withdraw(amount);
+			bos.updateAccountInDatabase(account1);
+			System.out.println("\u001B[94mThe withdrawal account balance is now: " + account1.getBalance() + "\u001B[0m");
+			System.out.println("\u001B[94mTransfer succedeed.\u001B[0m");
+			System.out.println("First case");
+		} else if (found1 == false) {
+			System.out.println("\u001B[31mThe first account number doesn't exist. Use a valid account number.\u001B[0m");
+			System.out.println("\u001B[31mTransfer failed.\u001B[0m");
+			System.out.println("Second case");
+		} else if (found2 == false) {
+			System.out.println("\u001B[31mThe second account number doesn't exist. Use a valid account number.\u001B[0m");
+			System.out.println("\u001B[31mTransfer failed.\u001B[0m");
+			System.out.println("Third case");
+		} else {
+			System.out.println("\u001B[31mBoth account numbers don't exist. Use a valid account number.\u001B[0m");
+			System.out.println("\u001B[31mTransfer failed.\u001B[0m");
+			System.out.println("Fourth case");
+		}
+		System.out.println();
 	}
 }

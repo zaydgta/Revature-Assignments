@@ -1,24 +1,13 @@
 package com.banking;
-import java.util.Scanner;
+
+import com.banking.utility.*;
 
 public class Main {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
 		
+		InputUtility iu = new InputUtility();		
 		BankOperations bo = new BankOperations();
-		
-		//Customer cus1 = new Customer("Zayd", "zaydgta@gmail.com", 4087752991L);
-		//cus1.customerInfo();
-		
-		//Customer cus2 = new Customer("Dyaz", "atgdyaz@gmail.com", 1992577804L);
-		//cus2.customerInfo();
-		
-		//Account acc1 = new Account(cus1.getId(), 1);
-		//acc1.accountInfo();
-		
-		//Account acc2 = new Account(cus2.getId(), 2);
-		//acc2.accountInfo();
 	
 		int choice;
 		
@@ -38,8 +27,7 @@ public class Main {
 			System.out.println();
 			System.out.print("Enter your choice: ");
 			
-			choice = sc.nextInt();
-			sc.nextLine();
+			choice = iu.intInput();
 			
 			switch (choice) {
 			case 1:
@@ -55,15 +43,19 @@ public class Main {
 				break;
 				
 			case 4:
+				bo.depositMoney();
 				break;
 				
 			case 5:
+				bo.withdrawMoney();
 				break;
 				
 			case 6:
+				bo.checkAccountBalance();
 				break;
 				
 			case 7:
+				bo.transferMoney();
 				break;
 				
 			case 8:
@@ -74,7 +66,8 @@ public class Main {
 				break;
 				
 			default:
-				System.out.println("Complete");
+				System.out.println("That is not an option. Please select a valid option");
+				System.out.println();
 			}
 		} while (choice != 9);
 	}

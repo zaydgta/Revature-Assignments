@@ -1,20 +1,32 @@
 package com.banking.model;
-import java.util.Random;
+import com.banking.utility.*;
 
 public class Account {
 	
 	// Variables
 	private int id;
-	private int accountType;
+	private String accountType;
 	private int accountNumber;
-	private int balance = 0;
+	private double balance = 0;
 	
-	public Account (int id, int accountType){
+	AccountNumberGenerator ang = new AccountNumberGenerator();
+	
+	public Account(){
+		this.accountNumber = ang.randomNumberGenerator();
+	}
+	
+	public Account(int id, String accountType){
 		this.id = id;
 		this.accountType = accountType; 
 				
-		Random random = new Random();
-		accountNumber = random.nextInt(500000);
+		this.accountNumber = ang.randomNumberGenerator();
+	}
+	
+	public Account(int id, String accountType, int accountNumber, double balance){
+		this.id = id;
+		this.accountType = accountType; 
+		this.accountNumber = accountNumber;
+		this.balance = balance;
 	}
 
 	public int getId() {
@@ -27,14 +39,10 @@ public class Account {
 
 	public String getAccountType() {
 		
-		if (accountType == 1) {
-			return "Current";
-		} else {
-			return "Savings";
-		}
+		return accountType;
 	}
 
-	public void setAccountType(int accountType) {
+	public void setAccountType(String accountType) {
 		this.accountType = accountType;
 	}
 
@@ -42,25 +50,29 @@ public class Account {
 		return accountNumber;
 	}
 	
-	public void accountInfo() {
-		System.out.println("Account created with: \n Customer ID: " + getId() + "\n Account Type: " + getAccountType() + "\n Account Number: " + getAccountNumber());
-		System.out.println();
-	}	
-	
-	public void setBalance(int balance) {
-		this.balance = balance;
+	public void setAccountNumber(int accountNumber) {
+		this.accountNumber = accountNumber;
 	}
-
-	public int getBalance() {
+	
+	public double getBalance() {
 		return balance;
 	}
 	
-	public void withdraw(int amount) {
-		this.balance = this.balance - amount;
+	public void setBalance(double balance) {
+		this.balance = balance;
 	}
 	
-	public void deposit(int amount) {
+	public void accountInfo() {
+		System.out.println("\u001B[94mAccount created for: \n Customer ID: " + getId() + "\n Account Type: " + getAccountType() + "\n Account Number: " + getAccountNumber() + "\u001B[0m");
+		System.out.println();
+	}	
+	
+	public void deposit(double amount) {
 		this.balance = this.balance + amount;
+	}
+	
+	public void withdraw(double amount) {
+		this.balance = this.balance - amount;
 	}
 	
 	public void balanceInfo() {

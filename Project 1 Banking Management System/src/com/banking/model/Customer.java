@@ -1,42 +1,65 @@
 package com.banking.model;
 
+import com.banking.utility.*;
+
 public class Customer {
 	
 	// Variables
 	private String name;
 	private String email;
 	private long number;
-	private static int id;
+	private int id;
+	
+	AccountNumberGenerator ang = new AccountNumberGenerator();
 		
-	public Customer (String name, String email, long number){
-		this.id = id; //Fix why id is incrementing for every customer object
-		id++;
+	public Customer(){
+		this.id = ang.randomNumberGenerator();
+	}
+	
+	public Customer(String name, String email, long number){
 		this.name = name;
 		this.email = email;
 		this.number = number;
+		this.id = ang.randomNumberGenerator();
 	}
-
+	
+	public Customer(String name, String email, long number, int id){
+		this.name = name;
+		this.email = email;
+		this.number = number;
+		this.id = id;
+	}
 	
 	public String getName() {
 		return name;
 	}
+	
 	public void setName(String name) {
 		this.name = name;
 	}
+	
 	public String getEmail() {
 		return email;
 	}
+	
 	public void setEmail(String email) {
 		this.email = email;
 	}
+	
 	public long getNumber() {
 		return number;
 	}
-	public void setNumber(int number) {
+	
+	public void setNumber(long number) {
 		this.number = number;
 	}
+	
 	public int getId() {
 		return id;
+	}
+	
+	public void setId(int id) {
+		this.id = id;
 	}
 	
 	public void customerInfo() {
