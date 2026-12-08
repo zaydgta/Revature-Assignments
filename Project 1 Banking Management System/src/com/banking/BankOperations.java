@@ -193,6 +193,8 @@ public class BankOperations {
 			
 		boolean found1 = false;
 		boolean found2 = false;
+		boolean amountError = false;
+		boolean insufficentBalanceError = false;
 		
 		System.out.print("Enter the account number you want to transfer from: ");
 		int accountNumber1 = iu.intInput();
@@ -202,74 +204,74 @@ public class BankOperations {
 		double amount = iu.doubleInput();
 		System.out.println();
 		
-		List<Account> accounts = bos.getAllAccounts();
-		Account account1 = null;
-		Account account2 = null;
-		
-		// Validation for withdrawal
-		if (amount > 0) {
-			for (int i = 0; i < accounts.size(); i++) {
-				
-				account1 = accounts.get(i);
-				
-				if (accountNumber1 == account1.getAccountNumber()) {
+		if (accountNumber1 == accountNumber2){
+			System.out.println("\u001B[31mCannot transfer from the same bank account. Choose two unique accounts.\u001B[0m");
+			System.out.println();
+		} else {
+			
+			List<Account> accounts = bos.getAllAccounts();
+			Account account1 = null;
+			Account account2 = null;
+			
+			if (amount > 0) {
+				// Validation for withdrawal
+				for (int i = 0; i < accounts.size(); i++) {
 					
-					double currentBalance = account1.getBalance();
+					account1 = accounts.get(i);
 					
-					if (currentBalance >= amount) {
-						found2 = true;
-						break;
-					} else {
-						System.out.println("\u001B[31mInsufficient balance in the first account, please withdraw a smaller amount.\u001B[0m");
-						System.out.println("\u001B[94mThe first account balance is: " + account1.getBalance() + "\u001B[0m");
-						System.out.println();
+					if (accountNumber1 == account1.getAccountNumber()) {
+						
+						double currentBalance = account1.getBalance();
+						
+						if (currentBalance >= amount) {
+							found2 = true;
+							break;
+						} else {
+							insufficentBalanceError = true;
+							break;
+						}
 					}
 				}
-			}
-		} else {
-			System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
-			System.out.println();
-		}
-		
-		// Validation for deposit
-		if (amount > 0) {
-			for (int i = 0; i < accounts.size(); i++) {
 				
-				account2 = accounts.get(i);
-				
-				if (accountNumber2 == account2.getAccountNumber()) {
-					found1 = true;
-					break;
+				// Validation for deposit
+				for (int i = 0; i < accounts.size(); i++) {
+					
+					account2 = accounts.get(i);
+					
+					if (accountNumber2 == account2.getAccountNumber()) {
+						found1 = true;
+						break;
+					}
 				}
+			} else {
+				amountError = true;
 			}
-		} else {
-			System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
+		
+			if ((found1 && found2) == true){
+				account2.deposit(amount);
+				bos.updateAccountInDatabase(account2);
+				System.out.println("\u001B[94mThe deposit account balance is now: " + account2.getBalance() + "\u001B[0m");
+				
+				account1.withdraw(amount);
+				bos.updateAccountInDatabase(account1);
+				System.out.println("\u001B[94mThe withdrawal account balance is now: " + account1.getBalance() + "\u001B[0m");
+				System.out.println("\u001B[94mTransfer succedeed.\u001B[0m");
+			} else if (insufficentBalanceError == true){
+				System.out.println("\u001B[31mInsufficient balance in the withdrawal account, please withdraw a smaller amount.\u001B[0m");
+				System.out.println("\u001B[94mThe withdrawal account balance is: " + account1.getBalance() + "\u001B[0m");
+			} else if (amountError == true){
+				System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
+			} else if (found2 == false) {
+				System.out.println("\u001B[31mThe withdrawal account number doesn't exist. Use a valid account number.\u001B[0m");
+				System.out.println("\u001B[31mTransfer failed.\u001B[0m");
+			} else if (found1 == false){
+				System.out.println("\u001B[31mThe deposit account number doesn't exist. Use a valid account number.\u001B[0m");
+				System.out.println("\u001B[31mTransfer failed.\u001B[0m");
+			} else {
+				System.out.println("\u001B[31mBoth account numbers don't exist. Use a valid account number.\u001B[0m");
+				System.out.println("\u001B[31mTransfer failed.\u001B[0m");
+			}
 			System.out.println();
 		}
-		
-		if ((found1 && found2) == true){
-			account2.deposit(amount);
-			bos.updateAccountInDatabase(account2);
-			System.out.println("\u001B[94mThe deposit account balance is now: " + account2.getBalance() + "\u001B[0m");
-			
-			account1.withdraw(amount);
-			bos.updateAccountInDatabase(account1);
-			System.out.println("\u001B[94mThe withdrawal account balance is now: " + account1.getBalance() + "\u001B[0m");
-			System.out.println("\u001B[94mTransfer succedeed.\u001B[0m");
-			System.out.println("First case");
-		} else if (found1 == false) {
-			System.out.println("\u001B[31mThe first account number doesn't exist. Use a valid account number.\u001B[0m");
-			System.out.println("\u001B[31mTransfer failed.\u001B[0m");
-			System.out.println("Second case");
-		} else if (found2 == false) {
-			System.out.println("\u001B[31mThe second account number doesn't exist. Use a valid account number.\u001B[0m");
-			System.out.println("\u001B[31mTransfer failed.\u001B[0m");
-			System.out.println("Third case");
-		} else {
-			System.out.println("\u001B[31mBoth account numbers don't exist. Use a valid account number.\u001B[0m");
-			System.out.println("\u001B[31mTransfer failed.\u001B[0m");
-			System.out.println("Fourth case");
-		}
-		System.out.println();
 	}
 }
