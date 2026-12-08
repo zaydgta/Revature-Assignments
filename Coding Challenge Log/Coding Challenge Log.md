@@ -16,3 +16,4 @@
 | No. | Challenge Name | Difficulty | Date Completed | Programming Language | Platform |
 | :----------: | :----------: | :----------: | :----------: | :----------: | :----------: |
 | 1 | Java Stdin and Stdout I | Easy | 12/7/2026 | Java | HackerRank |
+| 2 | Java Int to String | Easy | 12/8/2026 | Java | HackerRank |
