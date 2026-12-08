@@ -1,6 +1,6 @@
 package com.banking.utility;
 
-import java.util.Random;
+import java.util.*;
 
 public class AccountNumberGenerator {
 	

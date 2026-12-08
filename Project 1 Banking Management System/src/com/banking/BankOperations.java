@@ -99,6 +99,10 @@ public class BankOperations {
 					System.out.println("\u001B[94mDeposit complete. The account balance is now: " + account.getBalance() + "\u001B[0m");
 					System.out.println();
 					bos.updateAccountInDatabase(account);
+					
+					Transaction transaction = new Transaction(accountNumber, "DEPOSIT", amount, null);
+					bos.sendToDatabase(transaction);
+					
 					found = true;
 				}
 			}
@@ -124,7 +128,6 @@ public class BankOperations {
 		double amount = iu.doubleInput();
 		System.out.println();
 		
-		
 		List<Account> accounts = bos.getAllAccounts();
 		
 		if (amount > 0) {
@@ -142,6 +145,10 @@ public class BankOperations {
 						System.out.println("\u001B[94mWithdrawl complete. The account balance is now: " + account.getBalance() + "\u001B[0m");
 						System.out.println();
 						bos.updateAccountInDatabase(account);
+						
+						Transaction transaction = new Transaction(accountNumber, "WITHDRAWAL", amount, null);
+						bos.sendToDatabase(transaction);
+						
 						found = true;
 					} else {
 						System.out.println("\u001B[31mInsufficient balance, please withdraw a smaller amount.\u001B[0m");
@@ -190,7 +197,7 @@ public class BankOperations {
 	}
 	
 	public void transferMoney() {
-			
+				
 		boolean found1 = false;
 		boolean found2 = false;
 		boolean amountError = false;
@@ -252,10 +259,17 @@ public class BankOperations {
 				bos.updateAccountInDatabase(account2);
 				System.out.println("\u001B[94mThe deposit account balance is now: " + account2.getBalance() + "\u001B[0m");
 				
+				Transaction transaction1 = new Transaction(account2.getAccountNumber(), "TRANSFER", amount);
+				bos.sendToDatabase(transaction1);
+				
 				account1.withdraw(amount);
 				bos.updateAccountInDatabase(account1);
 				System.out.println("\u001B[94mThe withdrawal account balance is now: " + account1.getBalance() + "\u001B[0m");
 				System.out.println("\u001B[94mTransfer succedeed.\u001B[0m");
+				
+				Transaction transaction2 = new Transaction(account1.getAccountNumber(), "TRANSFER", amount, transaction1.getTransactionReference());
+				bos.sendToDatabase(transaction2);
+				
 			} else if (insufficentBalanceError == true){
 				System.out.println("\u001B[31mInsufficient balance in the withdrawal account, please withdraw a smaller amount.\u001B[0m");
 				System.out.println("\u001B[94mThe withdrawal account balance is: " + account1.getBalance() + "\u001B[0m");
@@ -273,5 +287,32 @@ public class BankOperations {
 			}
 			System.out.println();
 		}
+	}
+	
+	public void viewTransactionHistory(){
+		
+		System.out.print("Enter your account number: ");
+		int accountNumber = iu.intInput();
+		System.out.println();
+		
+		List<Transaction> transactions = bos.getAllTransactions();
+		List<Transaction> formattedTransactions = new ArrayList<>();
+		
+		for (int i = 0; i < transactions.size(); i++) {
+			if (accountNumber == transactions.get(i).getAccountNumber()) {
+				formattedTransactions.add(transactions.get(i));
+			} 
+		}
+		
+		if (formattedTransactions.isEmpty()) {
+			System.out.println("\u001B[31mThis account doesn't have any transactions.\u001B[0m");
+			System.out.println();
+		} else {
+			for (int i = 0; i < formattedTransactions.size(); i++) {
+				formattedTransactions.get(i).transactionInfo();
+			} 
+		}
+		
+		
 	}
 }

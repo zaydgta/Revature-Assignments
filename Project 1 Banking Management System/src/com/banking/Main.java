@@ -59,6 +59,7 @@ public class Main {
 				break;
 				
 			case 8:
+				bo.viewTransactionHistory();
 				break;
 				
 			case 9:
@@ -66,7 +67,7 @@ public class Main {
 				break;
 				
 			default:
-				System.out.println("That is not an option. Please select a valid option");
+				System.out.println("\u001B[31mThat is not an option. Please select a valid option.\u001B[0m");
 				System.out.println();
 			}
 		} while (choice != 9);

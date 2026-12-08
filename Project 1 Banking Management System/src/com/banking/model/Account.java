@@ -1,4 +1,5 @@
 package com.banking.model;
+
 import com.banking.utility.*;
 
 public class Account {

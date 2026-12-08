@@ -1,5 +1,7 @@
 package com.banking.model;
 
+import java.util.UUID;
+
 public class Transaction {
 		
 	// Variables
@@ -7,15 +9,23 @@ public class Transaction {
 	private int accountNumber;
 	private String transactionType;
 	private double amount;
-	private String transactionReference;
+	private UUID transactionReference;
 	
-	public Transaction(int transactionId, int accountNumber, String transactionType, 
-						double amount, String transactionReference) {
-		this.transactionId = transactionId;
+	public Transaction(int accountNumber, String transactionType, double amount, UUID transactionReference) {
 		this.accountNumber = accountNumber;
 		this.transactionType = transactionType;
 		this.amount = amount;
 		this.transactionReference = transactionReference;
+	}
+	
+	public Transaction(int accountNumber, String transactionType, double amount) {
+		this.accountNumber = accountNumber;
+		this.transactionType = transactionType;
+		this.amount = amount;
+		this.transactionReference = UUID.randomUUID();
+	}
+	
+	public Transaction(){
 	}
 	
 	public int getTransactionId() {
@@ -50,11 +60,11 @@ public class Transaction {
 		this.amount = amount;
 	}
 	
-	public String getTransactionReference() {
+	public UUID getTransactionReference() {
 		return transactionReference;
 	}
 	
-	public void setTransactionReference(String transactionReference) {
+	public void setTransactionReference(UUID transactionReference) {
 		this.transactionReference = transactionReference;
 	}
 	
