@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do App</title>
+</head>
+<body>
+    <main>
+        <h2>To Do App</h2>
+
+        <div id="taskForm">
+            <label for="taskName">Task Name:</label>
+            <input id="taskName" name="taskName" type="text" placeholder="Enter task name">
+            <br></br>
+            <label for="taskDescription">Task Description:</label>
+            <textarea id="taskDescription" name="taskDescription" placeholder="Enter description"></textarea>
+            <br></br>
+            <button id="addTask" type="button">Add Task</button>
+            <button id="showTasks" type="button">Show Tasks</button>
+        </div>
+
+        <div id="taskList"></div>
+    </main>
+
+    <script>
+        let addTaskButton = document.getElementById("addTask");
+        let showTasksButton = document.getElementById("showTasks");
+
+        let taskForm = document.getElementById("taskForm");
+        let taskNameInput = document.getElementById("taskName");
+        let taskDescriptionInput = document.getElementById("taskDescription");
+        let taskList = document.getElementById("taskList");
+
+        addTaskButton.addEventListener("click", addTask);
+        showTasksButton.addEventListener("click", showTasks); 
+
+        function addTask() {
+            if (taskNameInput.value.length > 25) {
+                alert("Task name must be 25 characters or fewer.");
+                taskNameInput.value = "";
+                taskDescriptionInput.value = "";
+
+                return;
+            }
+
+            let task = document.createElement("div");
+            let title = document.createElement("h3");
+            let description = document.createElement("p");
+            let checkBox = document.createElement("input");
+            let deleteButton = document.createElement("button");
+
+            let titleText = document.createTextNode(taskNameInput.value);
+            let descriptionText = document.createTextNode(taskDescriptionInput.value);
+
+            checkBox.type = "checkbox";
+            deleteButton.textContent = "Delete";
+
+            task.style.display = "flex";
+            task.style.alignItems = "center";
+            task.style.gap = "10px";
+            title.appendChild(titleText);
+            description.appendChild(descriptionText);
+            task.appendChild(checkBox);
+            task.appendChild(title);
+            task.appendChild(description);
+            task.appendChild(deleteButton);
+            taskList.appendChild(task);
+
+            checkBox.addEventListener("change", function () {
+                markTaskComplete(checkBox, title, description);
+            });
+
+            deleteButton.addEventListener("click", function () {
+                deleteTask(task);
+            });
+
+            taskNameInput.value = "";
+            taskDescriptionInput.value = "";
+        }
+
+        function showTasks(){
+            if (taskList.hidden === true){
+                taskList.hidden = false;
+            } else {
+                taskList.hidden = true;
+            }
+        }
+
+        function markTaskComplete(checkBox, title, description) {
+            if (checkBox.checked) {
+                title.style.textDecoration = "line-through";
+                description.style.textDecoration = "line-through";
+            } else {
+                title.style.textDecoration = "none";
+                description.style.textDecoration = "none";
+            }
+        }
+
+        function deleteTask(task) {
+            taskList.removeChild(task);
+        }
+
+         
+
+    </script>
+</body>
+</html>
