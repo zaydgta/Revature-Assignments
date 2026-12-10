@@ -17,3 +17,5 @@
 | :----------: | :----------: | :----------: | :----------: | :----------: | :----------: |
 | 1 | Java Stdin and Stdout I | Easy | 12/7/2026 | Java | HackerRank |
 | 2 | Java Int to String | Easy | 12/8/2026 | Java | HackerRank |
+| 3 | Java End-Of-File | Easy | 12/9/2026 | Java | HackerRank |
+| 4 | Java Static Initializer Block | Easy | 12/10/2026 | Java | HackerRank |
