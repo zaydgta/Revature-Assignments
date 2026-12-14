@@ -19,3 +19,5 @@
 | 2 | Java Int to String | Easy | 12/8/2026 | Java | HackerRank |
 | 3 | Java End-Of-File | Easy | 12/9/2026 | Java | HackerRank |
 | 4 | Java Static Initializer Block | Easy | 12/10/2026 | Java | HackerRank |
+| 5 | Java Anagrams | Easy | 12/11/2026 | Java | HackerRank |
+| 6 | Java Sort | Easy | 12/14/2026 | Java | HackerRank |
