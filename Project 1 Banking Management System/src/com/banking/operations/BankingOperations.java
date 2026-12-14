@@ -189,6 +189,8 @@ public class BankingOperations {
 			transaction.setTransactionReference(null);
 		}
 		
+		transaction.setTransactionDate(result.getTimestamp("transaction_date"));
+		
 		return transaction;
 	}
 	

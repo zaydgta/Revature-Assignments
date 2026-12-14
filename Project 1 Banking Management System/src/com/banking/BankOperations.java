@@ -15,7 +15,7 @@ public class BankOperations {
 		System.out.print("Enter your name: ");
 		String name = iu.stringInput();
 		System.out.print("Enter your email: ");
-		String email = iu.stringInput();
+		String email = iu.stringInputEmail();
 		System.out.print("Enter your number: ");
 		long number = iu.longInput();
 		System.out.println();
@@ -31,9 +31,30 @@ public class BankOperations {
 	public void createAccount() {
 		
 		String accountType = "Current";
+		boolean found = false;
 		
 		System.out.print("Enter your customer ID: ");
 		int id = iu.intInput();
+		
+		List<Customer> customers = bos.getAllCustomers();
+		
+		for (int i = 0; i < customers.size(); i++) {
+			
+			Customer customer = customers.get(i);
+			
+			if (id == customer.getId()) {
+				
+				found = true;
+			}
+		}
+		
+		if (found == false) {
+			System.out.println("\u001B[31mCustomer ID doesn't exist. Use an existing customer ID.\u001B[0m");
+			System.out.println();
+
+			return;
+		}
+		
 		System.out.print("Enter your account type (1 for Current, 2 for Savings): ");
 		int type = iu.intInput();
 		if (type == 1) {
@@ -47,7 +68,6 @@ public class BankOperations {
 		System.out.println();
 		
 		Account account = new Account(id, accountType);
-		
 		account.accountInfo();
 		bos.sendToDatabase(account);
 	}
@@ -96,7 +116,7 @@ public class BankOperations {
 				if (accountNumber == account.getAccountNumber()) {
 					
 					account.deposit(amount);
-					System.out.println("\u001B[94mDeposit complete. The account balance is now: " + account.getBalance() + "\u001B[0m");
+					System.out.println("\u001B[94mDeposit complete. The account balance is now: $" + account.getBalance() + "\u001B[0m");
 					System.out.println();
 					bos.updateAccountInDatabase(account);
 					
@@ -142,7 +162,7 @@ public class BankOperations {
 					if (currentBalance >= amount) {
 						
 						account.withdraw(amount);
-						System.out.println("\u001B[94mWithdrawl complete. The account balance is now: " + account.getBalance() + "\u001B[0m");
+						System.out.println("\u001B[94mWithdrawal complete. The account balance is now: $" + account.getBalance() + "\u001B[0m");
 						System.out.println();
 						bos.updateAccountInDatabase(account);
 						
@@ -152,7 +172,7 @@ public class BankOperations {
 						found = true;
 					} else {
 						System.out.println("\u001B[31mInsufficient balance, please withdraw a smaller amount.\u001B[0m");
-						System.out.println("\u001B[94mThe account balance is: " + account.getBalance() + "\u001B[0m");
+						System.out.println("\u001B[94mThe account balance is: $" + account.getBalance() + "\u001B[0m");
 						System.out.println();
 						found = true;
 					}
@@ -183,7 +203,7 @@ public class BankOperations {
 		for (int i = 0; i < accounts.size(); i++) {
 			if (accountNumber == accounts.get(i).getAccountNumber()) {
 				
-				System.out.println("\u001B[94mThe account balance is: " + accounts.get(i).getBalance() + "\u001B[0m");
+				System.out.println("\u001B[94mThe account balance is: $" + accounts.get(i).getBalance() + "\u001B[0m");
 				System.out.println();
 				found = true;
 				break;
@@ -257,14 +277,14 @@ public class BankOperations {
 			if ((found1 && found2) == true){
 				account2.deposit(amount);
 				bos.updateAccountInDatabase(account2);
-				System.out.println("\u001B[94mThe deposit account balance is now: " + account2.getBalance() + "\u001B[0m");
+				System.out.println("\u001B[94mThe deposit account balance is now: $" + account2.getBalance() + "\u001B[0m");
 				
 				Transaction transaction1 = new Transaction(account2.getAccountNumber(), "TRANSFER", amount);
 				bos.sendToDatabase(transaction1);
 				
 				account1.withdraw(amount);
 				bos.updateAccountInDatabase(account1);
-				System.out.println("\u001B[94mThe withdrawal account balance is now: " + account1.getBalance() + "\u001B[0m");
+				System.out.println("\u001B[94mThe withdrawal account balance is now: $" + account1.getBalance() + "\u001B[0m");
 				System.out.println("\u001B[94mTransfer succedeed.\u001B[0m");
 				
 				Transaction transaction2 = new Transaction(account1.getAccountNumber(), "TRANSFER", amount, transaction1.getTransactionReference());
@@ -272,7 +292,7 @@ public class BankOperations {
 				
 			} else if (insufficentBalanceError == true){
 				System.out.println("\u001B[31mInsufficient balance in the withdrawal account, please withdraw a smaller amount.\u001B[0m");
-				System.out.println("\u001B[94mThe withdrawal account balance is: " + account1.getBalance() + "\u001B[0m");
+				System.out.println("\u001B[94mThe withdrawal account balance is: $" + account1.getBalance() + "\u001B[0m");
 			} else if (amountError == true){
 				System.out.println("\u001B[31mAmount should be greater than zero, redo the option.\u001B[0m");
 			} else if (found2 == false) {
@@ -304,15 +324,22 @@ public class BankOperations {
 			} 
 		}
 		
-		if (formattedTransactions.isEmpty()) {
+		if (formattedTransactions.isEmpty()){
 			System.out.println("\u001B[31mThis account doesn't have any transactions.\u001B[0m");
 			System.out.println();
 		} else {
+			
+			System.out.println("\u001B[94mTransaction Details:");
+		    System.out.println("+-----------------------+------------------+--------------------+--------------------------------------+");
+			System.out.printf("|    %-18s | %-15s | %-17s |        %-29s | %n",
+					"Transaction Date", "Transaction Type", "Transaction Amount", "Transaction Reference");
+		    System.out.println("+-----------------------+------------------+--------------------+--------------------------------------+");
+
 			for (int i = 0; i < formattedTransactions.size(); i++) {
 				formattedTransactions.get(i).transactionInfo();
 			} 
+			
+		    System.out.println();
 		}
-		
-		
 	}
 }

@@ -1,6 +1,8 @@
 package com.banking.model;
 
 import java.util.UUID;
+import java.util.stream.Stream;
+import java.sql.Timestamp;
 
 public class Transaction {
 		
@@ -10,6 +12,7 @@ public class Transaction {
 	private String transactionType;
 	private double amount;
 	private UUID transactionReference;
+	private Timestamp TransactionDate;
 	
 	public Transaction(int accountNumber, String transactionType, double amount, UUID transactionReference) {
 		this.accountNumber = accountNumber;
@@ -68,10 +71,22 @@ public class Transaction {
 		this.transactionReference = transactionReference;
 	}
 	
+	public Timestamp getTransactionDate() {
+		return TransactionDate;
+	}
+
+	public void setTransactionDate(Timestamp transactionDate) {
+		TransactionDate = transactionDate;
+	}
+
 	public void transactionInfo() {
-		System.out.println("\u001B[94mTransaction Details: \n Transaction ID: " + getTransactionId() + 
-				"\n Account Number: " + getAccountNumber() + "\n Transaction Type: " + getTransactionType() + 
-				"\n Amount: " + getAmount() + "\n Transaction Reference: " + getTransactionReference() + "\u001B[0m");
-		System.out.println();
+		Stream.of(this).map(t -> String.format(
+				"\u001B[94m| %-21s |     %-12s | %-18s | %-36s | %n",
+				t.getTransactionDate(),
+				t.getTransactionType(),
+				"$" + t.getAmount(),
+				t.getTransactionReference()
+				)).forEach(System.out::print);
+	    System.out.println("+-----------------------+------------------+--------------------+--------------------------------------+\u001B[0m");
 	}
 }
