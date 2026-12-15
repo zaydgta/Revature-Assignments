@@ -1,6 +1,8 @@
 package com.banking.model;
 
+import java.math.BigDecimal;
 import com.banking.utility.*;
+import com.banking.exception.InsufficientBalanceException;
 
 public class Account {
 	
@@ -8,7 +10,7 @@ public class Account {
 	private int id;
 	private String accountType;
 	private int accountNumber;
-	private double balance = 0;
+	private BigDecimal balance = BigDecimal.ZERO;
 	
 	AccountNumberGenerator ang = new AccountNumberGenerator();
 	
@@ -23,7 +25,7 @@ public class Account {
 		this.accountNumber = ang.randomNumberGenerator();
 	}
 	
-	public Account(int id, String accountType, int accountNumber, double balance){
+	public Account(int id, String accountType, int accountNumber, BigDecimal balance){
 		this.id = id;
 		this.accountType = accountType; 
 		this.accountNumber = accountNumber;
@@ -39,7 +41,6 @@ public class Account {
 	}
 
 	public String getAccountType() {
-		
 		return accountType;
 	}
 
@@ -55,11 +56,11 @@ public class Account {
 		this.accountNumber = accountNumber;
 	}
 	
-	public double getBalance() {
+	public BigDecimal getBalance() {
 		return balance;
 	}
 	
-	public void setBalance(double balance) {
+	public void setBalance(BigDecimal balance) {
 		this.balance = balance;
 	}
 	
@@ -68,12 +69,12 @@ public class Account {
 		System.out.println();
 	}	
 	
-	public void deposit(double amount) {
-		this.balance = this.balance + amount;
+	public void deposit(BigDecimal amount) {
+		this.balance = this.balance.add(amount);
 	}
 	
-	public void withdraw(double amount) {
-		this.balance = this.balance - amount;
+	public void withdraw(BigDecimal amount) throws InsufficientBalanceException {
+		this.balance = this.balance.subtract(amount);
 	}
 	
 	public void balanceInfo() {

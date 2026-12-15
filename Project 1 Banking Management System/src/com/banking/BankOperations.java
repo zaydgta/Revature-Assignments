@@ -1,8 +1,12 @@
 package com.banking;
 
+import com.banking.exception.InsufficientBalanceException;
 import com.banking.model.*;
 import com.banking.utility.*;
 import com.banking.operations.*;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.*;
 
 public class BankOperations {
@@ -20,18 +24,41 @@ public class BankOperations {
 		long number = iu.longInput();
 		System.out.println();
 		
-		Customer customer = new Customer(name, email, number); 
-		
-		System.out.println("\u001B[94mCustomer " + name + " created with ID " + customer.getId() + "\u001B[0m");
-		System.out.println();
-		
-		bos.sendToDatabase(customer);
+		try {
+			bos.conn.setAutoCommit(false);
+			
+			Customer customer = new Customer(name, email, number); 
+			bos.sendToDatabase(customer);
+
+			bos.conn.commit();
+			System.out.println("\u001B[94mCustomer " + name + " created with ID " + customer.getId() + "\u001B[0m");	
+			System.out.println();
+			
+		} catch (SQLException e) {
+			try {
+				bos.conn.rollback();
+				System.out.println("\u001B[31mCustomer creation failed.\u001B[0m");
+
+			} catch (SQLException rollbackError) {
+				rollbackError.printStackTrace();
+			}
+			
+			e.printStackTrace();
+			
+		} finally {
+		  try {
+		        bos.conn.setAutoCommit(true);
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+		}
 	}
 	
 	public void createAccount() {
 		
 		String accountType = "Current";
 		boolean found = false;
+		Account account;
 		
 		System.out.print("Enter your customer ID: ");
 		int id = iu.intInput();
@@ -59,17 +86,43 @@ public class BankOperations {
 		int type = iu.intInput();
 		if (type == 1) {
 			accountType = "Current";
+			account = new CurrentAccount(id, accountType);
 		} else if (type == 2){
 			accountType = "Savings";
+			account = new SavingsAccount(id, accountType);
 		} else {
 			System.out.println("Not valid. Account will be set to Current");
+			account = new CurrentAccount(id, accountType);
 		}
-		
 		System.out.println();
 		
-		Account account = new Account(id, accountType);
-		account.accountInfo();
-		bos.sendToDatabase(account);
+		try {
+			bos.conn.setAutoCommit(false);
+			
+			bos.sendToDatabase(account);
+
+			bos.conn.commit();
+			account.accountInfo();		
+			System.out.println();
+			
+		} catch (SQLException e) {
+			try {
+				bos.conn.rollback();
+				System.out.println("\u001B[31mAccount creation failed.\u001B[0m");
+
+			} catch (SQLException rollbackError) {
+				rollbackError.printStackTrace();
+			}
+			
+			e.printStackTrace();
+			
+		} finally {
+		  try {
+		        bos.conn.setAutoCommit(true);
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+		}
 	}
 	
 	public void viewCustomerDetails() {
@@ -103,25 +156,49 @@ public class BankOperations {
 		System.out.print("Enter your account number: ");
 		int accountNumber = iu.intInput();
 		System.out.print("Enter the amount you want to deposit: ");
-		double amount = iu.doubleInput();
+		BigDecimal amount = iu.BigDecimalInput();
 		System.out.println();
 				
 		List<Account> accounts = bos.getAllAccounts();
 		
-		if (amount > 0) {
+		if (amount.compareTo(BigDecimal.ZERO) > 0) {
 			for (int i = 0; i < accounts.size(); i++) {
 				
 				Account account = accounts.get(i);
 				
 				if (accountNumber == account.getAccountNumber()) {
 					
-					account.deposit(amount);
-					System.out.println("\u001B[94mDeposit complete. The account balance is now: $" + account.getBalance() + "\u001B[0m");
-					System.out.println();
-					bos.updateAccountInDatabase(account);
-					
-					Transaction transaction = new Transaction(accountNumber, "DEPOSIT", amount, null);
-					bos.sendToDatabase(transaction);
+					try {
+						bos.conn.setAutoCommit(false);
+						
+						account.deposit(amount);
+						bos.updateAccountInDatabase(account);
+						
+						Transaction transaction = new Transaction(accountNumber, "DEPOSIT", amount, null);
+						bos.sendToDatabase(transaction);
+
+						bos.conn.commit();
+						System.out.println("\u001B[94mDeposit complete. The account balance is now: $" + account.getBalance() + "\u001B[0m");
+						System.out.println();
+						
+					} catch (SQLException e) {
+						try {
+							bos.conn.rollback();
+							System.out.println("\u001B[31mDeposit failed. Failed.\u001B[0m");
+
+						} catch (SQLException rollbackError) {
+							rollbackError.printStackTrace();
+						}
+						
+						e.printStackTrace();
+						
+					} finally {
+					  try {
+					        bos.conn.setAutoCommit(true);
+					    } catch (SQLException e) {
+					        e.printStackTrace();
+					    }
+					}
 					
 					found = true;
 				}
@@ -145,29 +222,52 @@ public class BankOperations {
 		System.out.print("Enter your account number: ");
 		int accountNumber = iu.intInput();
 		System.out.print("Enter the amount you want to withdraw: ");
-		double amount = iu.doubleInput();
+		BigDecimal amount = iu.BigDecimalInput();
 		System.out.println();
 		
 		List<Account> accounts = bos.getAllAccounts();
 		
-		if (amount > 0) {
+		if (amount.compareTo(BigDecimal.ZERO) > 0) {
 			for (int i = 0; i < accounts.size(); i++) {
 				
 				Account account = accounts.get(i);
 				
 				if (accountNumber == account.getAccountNumber()) {
 					
-					double currentBalance = account.getBalance();
+					BigDecimal currentBalance = account.getBalance();
 					
-					if (currentBalance >= amount) {
+					if (currentBalance.compareTo(amount) >= 0) {
 						
-						account.withdraw(amount);
-						System.out.println("\u001B[94mWithdrawal complete. The account balance is now: $" + account.getBalance() + "\u001B[0m");
-						System.out.println();
-						bos.updateAccountInDatabase(account);
-						
-						Transaction transaction = new Transaction(accountNumber, "WITHDRAWAL", amount, null);
-						bos.sendToDatabase(transaction);
+						try {
+							bos.conn.setAutoCommit(false);
+							account.withdraw(amount);
+							
+							Transaction transaction = new Transaction(accountNumber, "WITHDRAWAL", amount, null);
+							bos.updateAccountInDatabase(account);
+							bos.sendToDatabase(transaction);
+
+							bos.conn.commit();
+							System.out.println("\u001B[94mWithdrawal complete. The account balance is now: $" + account.getBalance() + "\u001B[0m");
+							System.out.println();
+							
+						} catch (SQLException | InsufficientBalanceException e) {
+							try {
+								bos.conn.rollback();
+								System.out.println("\u001B[31mWithdrawal failed.\u001B[0m");
+
+							} catch (SQLException rollbackError) {
+								rollbackError.printStackTrace();
+							}
+							
+							e.printStackTrace();
+							
+						} finally {
+						  try {
+						        bos.conn.setAutoCommit(true);
+						    } catch (SQLException e) {
+						        e.printStackTrace();
+						    }
+						}
 						
 						found = true;
 					} else {
@@ -228,7 +328,7 @@ public class BankOperations {
 		System.out.print("Enter the account number you want to transfer to: ");
 		int accountNumber2 = iu.intInput();
 		System.out.print("Enter the amount you want to transfer: ");
-		double amount = iu.doubleInput();
+		BigDecimal amount = iu.BigDecimalInput();
 		System.out.println();
 		
 		if (accountNumber1 == accountNumber2){
@@ -240,7 +340,8 @@ public class BankOperations {
 			Account account1 = null;
 			Account account2 = null;
 			
-			if (amount > 0) {
+			if (amount.compareTo(BigDecimal.ZERO) > 0) {
+				
 				// Validation for withdrawal
 				for (int i = 0; i < accounts.size(); i++) {
 					
@@ -248,9 +349,9 @@ public class BankOperations {
 					
 					if (accountNumber1 == account1.getAccountNumber()) {
 						
-						double currentBalance = account1.getBalance();
+						BigDecimal currentBalance = account1.getBalance();
 						
-						if (currentBalance >= amount) {
+						if (currentBalance.compareTo(amount) >= 0) {
 							found2 = true;
 							break;
 						} else {
@@ -275,21 +376,45 @@ public class BankOperations {
 			}
 		
 			if ((found1 && found2) == true){
-				account2.deposit(amount);
-				bos.updateAccountInDatabase(account2);
-				System.out.println("\u001B[94mThe deposit account balance is now: $" + account2.getBalance() + "\u001B[0m");
-				
-				Transaction transaction1 = new Transaction(account2.getAccountNumber(), "TRANSFER", amount);
-				bos.sendToDatabase(transaction1);
-				
-				account1.withdraw(amount);
-				bos.updateAccountInDatabase(account1);
-				System.out.println("\u001B[94mThe withdrawal account balance is now: $" + account1.getBalance() + "\u001B[0m");
-				System.out.println("\u001B[94mTransfer succedeed.\u001B[0m");
-				
-				Transaction transaction2 = new Transaction(account1.getAccountNumber(), "TRANSFER", amount, transaction1.getTransactionReference());
-				bos.sendToDatabase(transaction2);
-				
+				try {
+					bos.conn.setAutoCommit(false);
+					
+					account2.deposit(amount);
+					bos.updateAccountInDatabase(account2);
+					
+					Transaction transaction1 = new Transaction(account2.getAccountNumber(), "TRANSFER", amount);
+					bos.sendToDatabase(transaction1);
+					
+					account1.withdraw(amount);
+					bos.updateAccountInDatabase(account1);
+					
+					Transaction transaction2 = new Transaction(account1.getAccountNumber(), "TRANSFER", amount, transaction1.getTransactionReference());
+					bos.sendToDatabase(transaction2);
+										
+					bos.conn.commit();					
+					System.out.println("\u001B[94mThe deposit account balance is now: $" + account2.getBalance() + "\u001B[0m");
+					System.out.println("\u001B[94mThe withdrawal account balance is now: $" + account1.getBalance() + "\u001B[0m");
+					System.out.println("\u001B[94mTransfer succeeded.\u001B[0m");
+					
+				} catch (SQLException | InsufficientBalanceException e) {
+					try {
+						bos.conn.rollback();
+						System.out.println("\u001B[31mTransfer Failed.\u001B[0m");
+
+					} catch (SQLException rollbackError) {
+						rollbackError.printStackTrace();
+					}
+					
+					e.printStackTrace();
+					
+				} finally {
+				  try {
+				        bos.conn.setAutoCommit(true);
+				    } catch (SQLException e) {
+				        e.printStackTrace();
+				    }
+				}
+						
 			} else if (insufficentBalanceError == true){
 				System.out.println("\u001B[31mInsufficient balance in the withdrawal account, please withdraw a smaller amount.\u001B[0m");
 				System.out.println("\u001B[94mThe withdrawal account balance is: $" + account1.getBalance() + "\u001B[0m");

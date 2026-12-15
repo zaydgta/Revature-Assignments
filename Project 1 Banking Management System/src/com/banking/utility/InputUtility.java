@@ -1,5 +1,6 @@
 package com.banking.utility;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 public class InputUtility {
@@ -45,12 +46,12 @@ public class InputUtility {
 		}
 	}
 	
-	public double doubleInput() {
+	public BigDecimal BigDecimalInput() {
 		
 		while (true) {
 			try {	
 				
-				double temp = sc.nextDouble();
+				BigDecimal temp = sc.nextBigDecimal();
 				sc.nextLine();
 				return temp;
 			

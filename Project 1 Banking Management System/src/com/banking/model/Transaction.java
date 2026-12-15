@@ -2,6 +2,7 @@ package com.banking.model;
 
 import java.util.UUID;
 import java.util.stream.Stream;
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 
 public class Transaction {
@@ -10,18 +11,18 @@ public class Transaction {
 	private int transactionId;
 	private int accountNumber;
 	private String transactionType;
-	private double amount;
+	private BigDecimal amount;
 	private UUID transactionReference;
 	private Timestamp TransactionDate;
 	
-	public Transaction(int accountNumber, String transactionType, double amount, UUID transactionReference) {
+	public Transaction(int accountNumber, String transactionType, BigDecimal amount, UUID transactionReference) {
 		this.accountNumber = accountNumber;
 		this.transactionType = transactionType;
 		this.amount = amount;
 		this.transactionReference = transactionReference;
 	}
 	
-	public Transaction(int accountNumber, String transactionType, double amount) {
+	public Transaction(int accountNumber, String transactionType, BigDecimal amount) {
 		this.accountNumber = accountNumber;
 		this.transactionType = transactionType;
 		this.amount = amount;
@@ -55,11 +56,11 @@ public class Transaction {
 		this.transactionType = transactionType;
 	}
 	
-	public double getAmount() {
+	public BigDecimal getAmount() {
 		return amount;
 	}
 	
-	public void setAmount(double amount) {
+	public void setAmount(BigDecimal amount) {
 		this.amount = amount;
 	}
 	
