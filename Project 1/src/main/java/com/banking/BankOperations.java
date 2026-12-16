@@ -504,7 +504,10 @@ public class BankOperations {
 			logger.info("Transaction history viewed for account {}. Number of transactions: {}", accountNumber, formattedTransactions.size());
 
 			// Prints out all details regarding a transaction
-			System.out.println("\u001B[94mTransaction Details:");
+			System.out.println("\u001B[94mTransaction Details for Customer " + formattedTransactions.get(0).getCustomerName()
+					+ " with account number " + formattedTransactions.get(0).getAccountNumber()	+ ": ");
+			System.out.println();
+			
 			System.out.println("+-----------------------+------------------+--------------------+--------------------------------------+");
 			System.out.printf("|    %-18s | %-15s | %-17s |        %-29s | %n",
 					"Transaction Date", "Transaction Type", "Transaction Amount", "Transaction Reference");

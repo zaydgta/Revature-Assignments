@@ -15,8 +15,18 @@ public class BankingOperations {
 	
 	private static final Logger logger = LoggerFactory.getLogger(BankingOperations.class);
 	
-	DBConnection dbc = new DBConnection();
-	public Connection conn = dbc.getConnection();
+	public Connection conn;
+	
+	// Regular constructor database
+	public BankingOperations() {
+	    DBConnection dbc = new DBConnection();
+	    conn = dbc.getConnection();
+	}
+	
+	// Mockito constructor database
+	public BankingOperations(Connection conn) {
+	    this.conn = conn;
+	}
 	
 	// Customer
 	// Converts Customer object to Database object
@@ -198,6 +208,7 @@ public class BankingOperations {
 		Transaction transaction = new Transaction();
 		transaction.setTransactionId(result.getInt("transaction_id"));
 		transaction.setAccountNumber(result.getInt("account_number"));
+		transaction.setCustomerName(result.getString("customer_name"));
 		transaction.setTransactionType(result.getString("transaction_type"));
 		transaction.setAmount(result.getBigDecimal("amount"));
 		
@@ -214,7 +225,16 @@ public class BankingOperations {
 	
 	// Get all Transaction objects from the Database
 	public List<Transaction> getAllTransactions() {
-		String sql = "SELECT transaction_id, account_number, transaction_type, amount, transaction_reference, transaction_date FROM transactions";
+		String sql = """
+		        SELECT c.customer_name, a.account_number, t.transaction_id, t.transaction_type, t.amount,
+		            t.transaction_reference, t.transaction_date
+		        FROM transactions t
+		        LEFT JOIN accounts a
+		            ON t.account_number = a.account_number
+		        LEFT JOIN customers c
+		            ON a.customer_id = c.customer_id
+		        ORDER BY t.transaction_id ASC
+		        """;
 		List<Transaction> transactions = new ArrayList<>();
 
 		try {

@@ -14,6 +14,7 @@ public class Transaction {
 	private BigDecimal amount;
 	private UUID transactionReference;
 	private Timestamp transactionDate;
+	private String customerName;
 	
 	public Transaction(int accountNumber, String transactionType, BigDecimal amount, UUID transactionReference) {
 		this.accountNumber = accountNumber;
@@ -78,6 +79,14 @@ public class Transaction {
 
 	public void setTransactionDate(Timestamp transactionDate) {
 		this.transactionDate = transactionDate;
+	}
+	
+	public String getCustomerName() {
+	    return customerName;
+	}
+
+	public void setCustomerName(String customerName) {
+	    this.customerName = customerName;
 	}
 
 	public void transactionInfo() {
