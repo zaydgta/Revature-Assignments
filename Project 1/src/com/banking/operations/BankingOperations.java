@@ -1,3 +1,4 @@
+
 package com.banking.operations;
 
 import java.sql.*;
@@ -7,8 +8,12 @@ import com.banking.database.*;
 import com.banking.exception.InvalidAccountException;
 import com.banking.model.*;
 import java.time.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class BankingOperations {
+	
+	private static final Logger logger = LoggerFactory.getLogger(BankingOperations.class);
 	
 	DBConnection dbc = new DBConnection();
 	public Connection conn = dbc.getConnection();
@@ -28,6 +33,7 @@ public class BankingOperations {
 			if (ps.executeUpdate() != 1) {
 				throw new SQLException("Customer insert failed");
 	        }
+			logger.info("Customer record inserted successfully");
 		}
 	}
 	
@@ -54,8 +60,10 @@ public class BankingOperations {
 				Customer customer = retrieveCustomerFromDatabase(result);
 				customers.add(customer);
 			}
+			logger.info("Retrieved {} customer records from the database", customers.size());
 			
 		} catch (SQLException e) {
+			logger.error("Failed to retrieve customer records from the database", e);
 			e.printStackTrace();
 		}
 
@@ -74,6 +82,7 @@ public class BankingOperations {
 			if (ps.executeUpdate() != 1) {
 				throw new SQLException("Customer update failed");
 	        }
+			logger.info("Customer record updated successfully");
 		}
 	}
 	
@@ -93,6 +102,7 @@ public class BankingOperations {
 			if (ps.executeUpdate() != 1) {
 				throw new SQLException("Account insert failed");
 	        }
+			logger.info("Account record inserted successfully");
 		}
 	}
 	
@@ -129,8 +139,10 @@ public class BankingOperations {
 				account = retrieveAccountFromDatabase(result);
 				accounts.add(account);
 			}
+			logger.info("Retrieved {} account records from the database", accounts.size());
 			
 		} catch (SQLException | InvalidAccountException e) {
+			logger.error("Failed to retrieve account records from the database", e);
 			e.printStackTrace();
 		}
 	
@@ -149,6 +161,7 @@ public class BankingOperations {
 			if (ps.executeUpdate() != 1) {
 				throw new SQLException("Account update failed");
 	        }
+			logger.info("Account record updated successfully");
 		}
 	}
 	
@@ -176,6 +189,7 @@ public class BankingOperations {
 			if (ps.executeUpdate() != 1) {
 				throw new SQLException("Transaction insert failed");
 	        }
+			logger.info("Transaction record inserted successfully");
 		}
 	}
 	
@@ -211,8 +225,10 @@ public class BankingOperations {
 				Transaction transaction = retrieveTransactionFromDatabase(result);
 				transactions.add(transaction);
 			}
+			logger.info("Retrieved {} transaction records from the database", transactions.size());
 			
 		} catch (SQLException e) {
+			logger.error("Failed to retrieve transaction records from the database", e);
 			e.printStackTrace();
 		}
 
@@ -233,6 +249,7 @@ public class BankingOperations {
 			if (ps.executeUpdate() != 1) {
 	            throw new SQLException("Transaction update failed");
 	        }
+			logger.info("Transaction record updated successfully");
 		}
 	}
 }

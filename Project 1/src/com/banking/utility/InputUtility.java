@@ -1,9 +1,14 @@
+
 package com.banking.utility;
 
 import java.math.BigDecimal;
 import java.util.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class InputUtility {
+	
+	private static final Logger logger = LoggerFactory.getLogger(InputUtility.class);
 	
 	private Scanner sc = new Scanner(System.in);
 	
@@ -17,6 +22,7 @@ public class InputUtility {
 				return temp;
 			
 			} catch (InputMismatchException e) {
+				logger.warn("Invalid integer input entered");
 				System.out.println("Invalid type. Please enter a whole number.");
 				sc.nextLine();
 			}
@@ -36,8 +42,10 @@ public class InputUtility {
 				return temp;
 			
 			} catch (InputMismatchException e) {
+				logger.warn("Invalid phone number input type");
 				System.out.println("Invalid type. Please enter whole numbers only.");
 			} catch (IllegalArgumentException e) {
+				logger.warn("Invalid phone number entered: {}", e.getMessage());
 				System.out.println(e.getMessage());
 			}
 		}
@@ -53,6 +61,7 @@ public class InputUtility {
 				return temp;
 			
 			} catch (InputMismatchException e) {
+				logger.warn("Invalid decimal number input entered");
 				System.out.println("Invalid type. Please enter a valid number (It can include decimals).");
 				sc.nextLine();
 			}
@@ -77,8 +86,10 @@ public class InputUtility {
 				return temp;
 			
 			} catch (InputMismatchException e) {
+				logger.warn("Invalid string input type");
 				System.out.println("Invalid type. Please enter a string.");;
 			} catch (IllegalArgumentException e) {
+				logger.warn("Invalid string input: {}", e.getMessage());
 				System.out.println(e.getMessage());
 			}
 		}
@@ -102,8 +113,10 @@ public class InputUtility {
 				return temp;
 			
 			} catch (InputMismatchException e) {
+				logger.warn("Invalid email input type");
 				System.out.println("Invalid type. Please enter a string.");;
 			} catch (IllegalArgumentException e) {
+				logger.warn("Invalid email entered: {}", e.getMessage());
 				System.out.println(e.getMessage());
 			}
 		}

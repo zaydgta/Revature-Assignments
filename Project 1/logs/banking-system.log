@@ -1,0 +1,2 @@
+2026-12-15 22:40:55.476 [main] INFO  com.banking.Main - Banking Management System started
+2026-12-15 22:40:55.670 [main] INFO  com.banking.database.DBConnection - Database connection established successfully
