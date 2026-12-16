@@ -1,0 +1,25 @@
+# Database credentials
+src/main/resources/db.properties
+
+# Maven build output
+target/
+
+# Eclipse / Spring Tools generated files
+bin/
+.settings/
+.classpath
+.project
+.springBeans
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Windows / macOS files
+Thumbs.db
+.DS_Store
