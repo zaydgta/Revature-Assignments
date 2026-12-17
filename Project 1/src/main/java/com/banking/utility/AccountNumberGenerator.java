@@ -6,6 +6,6 @@ public class AccountNumberGenerator {
 	
 	public int randomNumberGenerator() {
 		Random random = new Random();
-		return random.nextInt(500000);
+		return random.nextInt(999999);
 	}
 }
