@@ -22,3 +22,6 @@
 | 5 | Java Anagrams | Easy | 12/11/2026 | Java | HackerRank |
 | 6 | Java Sort | Easy | 12/14/2026 | Java | HackerRank |
 | 7 | Java BigDecimal | Medium | 12/15/2026 | Java | HackerRank |
+| 8 | Java Stack | Medium | 12/16/2026 | Java | HackerRank |
+| 9 | Java Output Formatting | Easy | 12/17/2026 | Java | HackerRank |
+| 10 | Java Currency Formatter | Easy | 12/18/2026 | Java | HackerRank |
