@@ -5,7 +5,6 @@ import com.banking.exception.InsufficientBalanceException;
 
 public class SavingsAccount extends Account {
 	
-	
 	private static final BigDecimal minimumBalance = BigDecimal.valueOf(100);
 	
 	public SavingsAccount(int id, String accountType) {

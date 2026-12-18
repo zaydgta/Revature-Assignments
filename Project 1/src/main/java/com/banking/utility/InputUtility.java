@@ -79,8 +79,8 @@ public class InputUtility {
 					throw new IllegalArgumentException("Input cannot be empty. Use a valid input.");
 				}
 				
-				if (!temp.matches("[a-zA-Z]{2,30}")) {
-					throw new IllegalArgumentException("Input must contain a minimum of 2 letters and no other characters.");
+				if (!temp.matches("[A-Za-z]{2,30}(?: [A-Za-z]+)*")) {
+					throw new IllegalArgumentException("Input must contain a minimum of 2 letters and valid characters.");
 				}
 				
 				return temp;

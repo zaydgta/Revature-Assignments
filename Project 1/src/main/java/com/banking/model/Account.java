@@ -66,7 +66,6 @@ public class Account {
 	
 	public void accountInfo() {
 		System.out.println("\u001B[94mAccount created for: \n Customer ID: " + getId() + "\n Account Type: " + getAccountType() + "\n Account Number: " + getAccountNumber() + "\u001B[0m");
-		System.out.println();
 	}	
 	
 	public void deposit(BigDecimal amount) {

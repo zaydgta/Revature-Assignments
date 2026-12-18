@@ -21,4 +21,4 @@
 | 4 | Java Static Initializer Block | Easy | 12/10/2026 | Java | HackerRank |
 | 5 | Java Anagrams | Easy | 12/11/2026 | Java | HackerRank |
 | 6 | Java Sort | Easy | 12/14/2026 | Java | HackerRank |
-| 7 | Java BigDecimal | Medium | 12/14/2026 | Java | HackerRank |
+| 7 | Java BigDecimal | Medium | 12/15/2026 | Java | HackerRank |
