@@ -25,3 +25,7 @@
 | 8 | Java Stack | Medium | 12/16/2026 | Java | HackerRank |
 | 9 | Java Output Formatting | Easy | 12/17/2026 | Java | HackerRank |
 | 10 | Java Currency Formatter | Easy | 12/18/2026 | Java | HackerRank |
+| 11 | Java Comparator | Medium | 12/21/2026 | Java | HackerRank |
+| 12 | Java String Reverse | Easy | 12/22/2026 | Java | HackerRank |
+| 13 | Java 1D Array | Easy | 12/23/2026 | Java | HackerRank |
+| 14 | Java 1D Array (Part 2) | Medium | 12/24/2026 | Java | HackerRank |
