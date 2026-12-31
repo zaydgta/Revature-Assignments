@@ -1,4 +1,4 @@
-package com.revature.springbootapp.model;
+package com.springbootapp.model;
 
 public class Student {
 

@@ -1,6 +1,6 @@
-package com.revature.springbootapp;
+package com.springbootapp;
 
-import com.revature.springbootapp.repository.StudentRepository;
+import com.springbootapp.repository.StudentRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,6 +1,6 @@
-package com.revature.springbootapp.repository;
+package com.springbootapp.repository;
 
-import com.revature.springbootapp.model.Student;
+import com.springbootapp.model.Student;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

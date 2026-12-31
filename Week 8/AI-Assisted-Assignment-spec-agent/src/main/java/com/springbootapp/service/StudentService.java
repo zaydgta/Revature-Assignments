@@ -1,7 +1,7 @@
-package com.revature.springbootapp.service;
+package com.springbootapp.service;
 
-import com.revature.springbootapp.model.Student;
-import com.revature.springbootapp.repository.StudentRepository;
+import com.springbootapp.model.Student;
+import com.springbootapp.repository.StudentRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;

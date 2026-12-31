@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.revature</groupId>
-    <artifactId>springboot-with-spec-and-agent-assignment</artifactId>
+    <groupId>com.springbootapp</groupId>
+    <artifactId>springbootapp</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>springboot-with-spec-and-agent-assignment</name>
+    <name>springbootapp</name>
     <description>Spring Boot application with Web and Validation</description>
 
     <properties>

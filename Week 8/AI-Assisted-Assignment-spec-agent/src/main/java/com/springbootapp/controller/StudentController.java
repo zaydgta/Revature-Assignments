@@ -1,7 +1,7 @@
-package com.revature.springbootapp.controller;
+package com.springbootapp.controller;
 
-import com.revature.springbootapp.model.Student;
-import com.revature.springbootapp.service.StudentService;
+import com.springbootapp.model.Student;
+import com.springbootapp.service.StudentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
